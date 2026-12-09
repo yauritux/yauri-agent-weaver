@@ -1,13 +1,14 @@
 ---
 name: generate-1pager
-description: Scans the existing repository structure, dependencies, and entry points to generate a concise, executive-ready 1pager.md architectural and product summary
+description: Scans the existing repository structure, dependencies, and entry points to generate a concise, executive-ready 1pager.md architectural and product summary, featuring a C4 Level 1 System Context Diagram, core user journeys, and architectural overview if applicable.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
   tags:
     - documentation
     - architecture
     - onboarding
     - summary
+    - product-overview
   agents:
     - claude-code
     - kiro
@@ -27,6 +28,7 @@ Inspect the repository without asking the user for basic context first. Check th
 - **Directory tree:** Run a quick directory listing (ignoring `node_modules`, `.git`, `dist`, `build`, `__pycache__`, and `.venv`) to understand the high-level layout.
 - **Manifests & Dependencies:** Read `package.json`, `pyproject.toml`, `go.mod`, `Cargo.toml`, `pom.xml`, `build.gradle`, `composer.json`, or `docker-compose.yml` to identify the core tech stack, frameworks, and external services.
 - **Entry Points & Config:** Inspect main entry files (e.g., `src/index.*`, `main.py`, `cmd/main.go`, `app/layout.*`, `**/main.go`, `bootstrap/app.php`, `public/index.php`) and `.env.example` to understand how the system runs and what integrations it relies on.
+- **Routes & Domain Logic:** Scan route definitions (`routes/`, `app/`, `pages/`, `controllers/`, `api/`) and core services to infer the primary user roles and business workflows.
 - **Existing Docs:** Skim `README.md` or `AGENTS.md` to avoid contradicting established project terminology.
 
 ## Step 2: Synthesize the 1pager.md
@@ -40,6 +42,9 @@ Generate `docs/1pager.md` using the exact structure below. Be concrete, avoid ma
 ## Core Problem & Solution
 - **Problem:** [1-2 sentences on the pain point this codebase solves.]
 - **Solution:** [1-2 sentences on how this application addresses it.]
+
+## System Context (C4 Level 1)
+[Draw the C4 Level 1 (Context/High-Level) diagram here if applicable. Put the image under `docs/images` folder.]
 
 ## Architecture & Tech Stack
 - **Frontend / Client:** [Framework, state management, UI library, or "N/A"]
