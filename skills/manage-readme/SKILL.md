@@ -2,7 +2,7 @@
 name: manage-readme
 description: Use when creating a new README.md or updating an existing one to reflect project changes. Adapts content based on project type (Webapp, Microservices, Infrastructure, IoT, etc.) and ensures documentation stays in sync with the codebase.
 metadata:
-  version: 1.0.0
+  version: 1.1.0
   tags:
     - documentation
     - architecture
@@ -67,9 +67,31 @@ A README is a **living document** and a **living contract** between a project an
   - **Do not** rewrite unchanged sections.
 4. **Highlight Changes:** Briefly tell the user what was updated and why.
 
-### Step 3: Final Validation
+#### Scenario C: Review
 
-After drafting or updating, ask: **"Does this accurately reflect the current state of the project, or are there specific edge cases/gotchas I should add?"**
+Produce a report, no edits:
+- ✅ Accurate / ⚠️ Stale / ❌ Wrong / ❓ Unverifiable — per section
+- Missing sections that this project type needs
+- Broken relative links and dead commands
+- Recommended next actions, ranked
+
+### Step 3: Verify Before Finishing
+
+- [ ] Every command exists in the repo (checked against build files/scripts)
+- [ ] Ports, paths, env var names, and endpoints match source
+- [ ] All relative links resolve to real files
+- [ ] No secrets, tokens, real credentials, internal hostnames, or customer data (PII)
+- [ ] Human-written sections preserved verbatim
+- [ ] Quickstart is achievable from a clean clone
+- [ ] `last-reviewed` updated
+
+### Step 3: Close the Loop
+
+After drafting or updating, ask: **"Does this accurately reflect the current state of the project, or are there specific edge cases/gotchas or a constraint I should add?"**
+
+That answer is usually the most valuable paragraph in the file.
+
+---
 
 ## Project Types
 
@@ -92,6 +114,17 @@ Regardless of the project type, ensure these foundational elements are present:
 2. **Description** - 1-3 sentences explaining the *What* and *Why*.
 3. **Quickstart / Prerequisites** - The abolute minimum steps to get it running.
 4. **Development / Contributing** - How to run tests, lint, and build locally.
+
+## Anti-Patterns
+
+- ❌ Regenerating the whole README on every update (destroys tribal knowledge)
+- ❌ Inventing endpoints, env vars, or badges because "it probably has one"
+- ❌ OSS boilerplate (Contributing, Code of Conduct) on an internal banking service
+- ❌ Duplicating what belongs in an ADR, OpenAPI spec, or runbook — **link instead**
+- ❌ Pasting real credentials, keystores, internal URLs, or account numbers into examples
+- ❌ "Coming soon" / placeholder sections shipped as final
+- ❌ Wall-of-text architecture with no diagram or file map
+- ❓ Asking the user questions the repository already answers
 
 ## Update Guidelines (For the AI Agent)
 
