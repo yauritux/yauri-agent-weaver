@@ -132,3 +132,7 @@ When performing an **Update**, strictly follow these rules:
 - **Preserve Voice:** Match the existing writing style (formal, casual, terse).
 - **Preserve Structure:** Do not reorganize headings unless the current structure is fundamentally broken.
 - **Remove Dead Links:** If a referenced file or section no longer exists, remove or update the link.
+
+## References
+
+- `references/style-guide.md` - Common README mistakes and prose guidance
