@@ -133,6 +133,6 @@ When performing an **Update**, strictly follow these rules:
 - **Preserve Structure:** Do not reorganize headings unless the current structure is fundamentally broken.
 - **Remove Dead Links:** If a referenced file or section no longer exists, remove or update the link.
 
-## References
+## Reference Files
 
 - `references/style-guide.md` - Common README mistakes and prose guidance
